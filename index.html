@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BAR Rivon（バー リボン）｜ガールズバー 公式サイト</title>
-<meta name="description" content="ガールズバー BAR Rivon（リボン）公式サイト。ピンクのネオンリボンが灯る大人の隠れ家。カウンター席・テーブル席完備。料金システム、店内写真、アクセス、求人情報はこちら。">
+<meta name="description" content="ガールズバー BAR Rivon（リボン）公式サイト。ネオンのリボンが灯る大人の隠れ家。カウンター席・テーブル席完備。料金システム、店内写真、アクセス、求人情報はこちら。">
 <meta name="theme-color" content="#0b0709">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BAR Rivon｜ガールズバー 公式サイト">
-<meta property="og:description" content="ピンクのネオンリボンが灯る、大人の隠れ家。">
-<meta property="og:image" content="assets/img/0209.jpg">
+<meta property="og:description" content="ネオンのリボンが灯る、大人の隠れ家。">
+<meta property="og:image" content="assets/img/n3.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -57,14 +57,15 @@ ul{list-style:none}
 
 /* ---------- montage (video switcher) ---------- */
 .montage{position:relative;overflow:hidden;background:#000 center/cover no-repeat}
-.montage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;will-change:opacity,transform}
-.montage video.on{opacity:1}
-.montage video.z1{animation:zin 7s linear both}
-.montage video.z2{animation:zout 7s linear both}
-.montage video.z3{animation:panl 7s linear both}
-.montage video.z4{animation:panr 7s linear both}
-@keyframes zin{from{transform:scale(1.02)}to{transform:scale(1.12)}}
-@keyframes zout{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.montage .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background:center/cover no-repeat;will-change:opacity,transform}
+.montage .sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.montage .sl.on{opacity:1}
+.montage .sl.z1{animation:zin 8s linear both}
+.montage .sl.z2{animation:zout 8s linear both}
+.montage .sl.z3{animation:panl 8s linear both}
+.montage .sl.z4{animation:panr 8s linear both}
+@keyframes zin{from{transform:scale(1.01)}to{transform:scale(1.1)}}
+@keyframes zout{from{transform:scale(1.1)}to{transform:scale(1.01)}}
 @keyframes panl{from{transform:scale(1.1) translateX(1.8%)}to{transform:scale(1.1) translateX(-1.8%)}}
 @keyframes panr{from{transform:scale(1.1) translateX(-1.8%)}to{transform:scale(1.1) translateX(1.8%)}}
 .montage .tag{position:absolute;z-index:3;font-family:var(--serif);font-size:11px;letter-spacing:.34em;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:10px}
@@ -206,10 +207,20 @@ section{position:relative}
 .cast{background:var(--bg2)}
 .cast .lead{text-align:center;max-width:560px;margin:-20px auto 44px;color:#dccfd6}
 .casts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cs{aspect-ratio:3/4;border-radius:4px;border:1px solid var(--line);background:radial-gradient(80% 60% at 50% 30%,rgba(255,95,174,.16),transparent 70%),var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-.cs svg{width:46%;opacity:.75;filter:drop-shadow(0 0 8px rgba(255,95,174,.7))}
-.cs svg path{fill:none;stroke:var(--pink);stroke-width:4;stroke-linecap:round}
-.cs span{font-family:var(--serif);font-size:12px;letter-spacing:.4em;color:var(--gold2)}
+.cs{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#07040a}
+.cs::before{content:"";position:absolute;inset:0;background:radial-gradient(62% 50% at 50% 40%,var(--g1) 0%,var(--g2) 45%,transparent 78%);opacity:.95}
+.cs::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,4,10,.92) 100%)}
+.cs svg{position:absolute;left:0;bottom:0;width:100%;height:auto;filter:drop-shadow(0 0 7px var(--rim)) drop-shadow(0 0 26px var(--rim));transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cs:hover svg{transform:scale(1.04)}
+.cs svg .b{fill:#08040a}
+.cs svg .r{fill:none;stroke:var(--rim);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.cs .cap{position:absolute;z-index:2;left:0;right:0;bottom:16px;text-align:center}
+.cs .cap b{display:block;font-family:var(--script);font-weight:400;font-size:30px;line-height:1.1;color:#fff;text-shadow:0 0 16px var(--rim)}
+.cs .cap span{font-family:var(--serif);font-size:10px;letter-spacing:.4em;color:var(--gold2)}
+.cs.c0{--g1:#ff9ccd;--g2:#a8246e;--rim:#ff7fbf}
+.cs.c1{--g1:#9db4ff;--g2:#3a2bb0;--rim:#8fa2ff}
+.cs.c2{--g1:#e3a6ff;--g2:#7a2aa6;--rim:#d58cff}
+.cs.c3{--g1:#ffc9a0;--g2:#a8463a;--rim:#ffb07f}
 
 /* recruit */
 .recruit{background:#000}
@@ -233,6 +244,7 @@ section{position:relative}
 .access{background:var(--bg)}
 .access .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:start}
 .mapbox{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(201,165,106,.35)}
+.mapbox.photo{aspect-ratio:4/5}
 .mapbox img,.mapbox iframe{width:100%;height:100%;object-fit:cover;border:0}
 .mapbox iframe{filter:grayscale(.3) contrast(1.05)}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
@@ -329,8 +341,8 @@ section{position:relative}
       <div class="frame rv"><div class="montage" id="mConcept"><div class="tag"><span></span></div></div></div>
       <div>
         <div class="ttl rv" style="text-align:left;margin-bottom:28px"><p class="en">Concept</p><p class="jp" style="justify-content:flex-start">コンセプト</p></div>
-        <h3 class="rv d1">ピンクの<em>ネオンリボン</em>が灯る、<br>大人のための隠れ家。</h3>
-        <p class="rv d2">扉を開けると、黒を基調にした落ち着いた空間に、壁いっぱいのリボンのネオンアートがやわらかく光ります。<br>カウンター越しの会話とお酒を、肩ひじ張らずに楽しめるガールズバーです。はじめての方も、おひとりでも、お気軽にお立ち寄りください。</p>
+        <h3 class="rv d1"><em>ネオンのリボン</em>が灯る、<br>大人のための隠れ家。</h3>
+        <p class="rv d2">扉を開けると、黒を基調にした落ち着いた空間に、壁いっぱいのリボンのネオンアートが、色を変えながらやわらかく光ります。<br>カウンター越しの会話とお酒を、肩ひじ張らずに楽しめるガールズバーです。はじめての方も、おひとりでも、お気軽にお立ち寄りください。</p>
         <ul class="points rv d3">
           <li><b>POINT 01</b><span>明朗会計</span></li>
           <li><b>POINT 02</b><span>おひとり様歓迎</span></li>
@@ -349,12 +361,12 @@ section{position:relative}
 
     <div class="rooms">
       <article class="room">
-        <div class="ph rv"><img src="assets/img/0219.jpg" alt="リボンのネオンアートが光るカウンター席" loading="lazy"><img class="sm" src="assets/img/0195.jpg" alt="Rivonのロゴ入りボトル" loading="lazy"></div>
+        <div class="ph rv"><img src="assets/img/n3.jpg" alt="リボンのネオンアートが光るカウンター席" loading="lazy"><img class="sm" src="assets/img/0195.jpg" alt="Rivonのロゴ入りボトル" loading="lazy"></div>
         <div class="rv d1"><p class="no">01</p><h3>Counter</h3><h4>カウンター席</h4>
           <p>お店の主役は、リボンのネオンアートを正面に望むカウンター。キャストとの距離が近く、会話をいちばん楽しめる特等席です。おひとりでふらっと寄る一杯にもぴったり。</p></div>
       </article>
       <article class="room">
-        <div class="ph rv"><img src="assets/img/0183.jpg" alt="ソファのテーブル席" loading="lazy"><img class="sm" src="assets/img/0203.jpg" alt="ボードゲームやトランプ" loading="lazy"></div>
+        <div class="ph rv"><img src="assets/img/n2.jpg" alt="ソファのテーブル席" loading="lazy"><img class="sm" src="assets/img/0203.jpg" alt="ボードゲームやトランプ" loading="lazy"></div>
         <div class="rv d1"><p class="no">02</p><h3>Table</h3><h4>テーブル席</h4>
           <p>ゆったり座れるソファのテーブル席もご用意。ご友人同士や会社の二次会など、グループでのご利用に。トランプやゲームも置いているので、みんなでわいわい盛り上がれます。</p></div>
       </article>
@@ -392,7 +404,7 @@ section{position:relative}
 <section class="sec cast" id="cast">
   <div class="wrap">
     <div class="ttl rv"><p class="en">Cast</p><p class="jp">キャスト</p></div>
-    <p class="lead rv">キャストのご紹介はただいま準備中です。<br>公開まで、どうぞお楽しみに。</p>
+    <p class="lead rv">顔出しをしていないキャストも在籍しています。<br>どんな子に会えるかは、ご来店してからのお楽しみ。</p>
     <div class="casts rv" id="casts"></div>
   </div>
 </section>
@@ -417,8 +429,8 @@ section{position:relative}
     <div class="ttl rv"><p class="en">Access</p><p class="jp">店舗情報・アクセス</p></div>
     <div class="grid">
       <div class="rv">
-        <div class="mapbox" id="mapbox"><img src="assets/img/0170.jpg" alt="BAR Rivon 入口と看板" loading="lazy"></div>
-        <div class="thumbs"><img src="assets/img/0171.jpg" alt="外観" loading="lazy"><img src="assets/img/0173.jpg" alt="入口" loading="lazy"><img src="assets/img/0176.jpg" alt="建物外観" loading="lazy"></div>
+        <div class="mapbox photo" id="mapbox"><img src="assets/img/n1.jpg" alt="BAR Rivon 入口と看板" loading="lazy"></div>
+        <div class="thumbs"><img src="assets/img/0170.jpg" alt="看板" loading="lazy"><img src="assets/img/0171.jpg" alt="外観" loading="lazy"><img src="assets/img/0176.jpg" alt="建物外観" loading="lazy"></div>
       </div>
       <div class="rv d1">
         <dl class="info">
@@ -467,66 +479,81 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 /* =========================================================
    動画モンタージュ：短いカットをランダム順でクロスフェード再生
    ========================================================= */
-var V = "assets/video/";
-var CLIPS = {
-  wide: [
-    {f:"w01",t:"SIGN"},{f:"w02",t:"SIGN"},{f:"w03",t:"ENTRANCE"},
-    {f:"w04",t:"COUNTER"},{f:"w05",t:"RIBBON ART"},{f:"w06",t:"COUNTER"},
-    {f:"w07",t:"TABLE SEATS"},{f:"w08",t:"TABLE SEATS"},{f:"w09",t:"TABLE SEATS"},{f:"w10",t:"TABLE SEATS"}
-  ],
-  tall: [
-    {f:"t01",t:"ENTRANCE"},{f:"t02",t:"BACK BAR"},{f:"t03",t:"RIBBON ART"},{f:"t04",t:"RIBBON ART"}
-  ]
+var V = "assets/video/", P = "assets/img/";
+// v: 動画（手ブレ補正済み） / p: 写真（ゆっくりズーム・パン）
+var W = { // ヨコ
+  n3:{p:"n3",t:"COUNTER"}, n2:{p:"n2",t:"TABLE SEATS"}, neon:{p:"0209",t:"RIBBON ART"}, ctr:{p:"0219",t:"COUNTER"},
+  btl:{p:"0185",t:"CHAMPAGNE"}, glass:{p:"0193",t:"COUNTER"}, sign:{p:"0170",t:"ENTRANCE"}, tbl:{p:"0187",t:"TABLE SEATS"},
+  v4:{v:"w04",t:"COUNTER"}, v5:{v:"w05",t:"RIBBON ART"}, v6:{v:"w06",t:"COUNTER"},
+  v7:{v:"w07",t:"TABLE SEATS"}, v8:{v:"w08",t:"TABLE SEATS"}, v9:{v:"w09",t:"TABLE SEATS"}, v10:{v:"w10",t:"TABLE SEATS"}
+};
+var T = { // タテ
+  n1:{p:"n1",t:"ENTRANCE"}, b1:{p:"0195",t:"CHAMPAGNE"}, b2:{p:"0184",t:"CHAMPAGNE"}, b3:{p:"0197",t:"RIBBON ART"}, b4:{p:"0199",t:"CHAMPAGNE"},
+  v2:{v:"t02",t:"BACK BAR"}, v3:{v:"t03",t:"RIBBON ART"}, v4:{v:"t04",t:"RIBBON ART"}
 };
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var FADE = 1.0;      // 切り替えの重なり（秒）
-var MAXLEN = 4.6;    // 1カットの最長（秒）
+var FADE = 1.2;      // 切り替えの重なり（秒）
+var MAXLEN = 4.8;    // 1カットの長さ（秒）
 
-function Montage(root, clips){
+function Montage(root, clips, firstClip){
   if(!root) return;
-  var self=this, bag=[], last=null, cur=null, idx=0, visible=false, timer=null, switching=false;
+  var bag=[], last=null, cur=null, idx=0, visible=false, timer=null, switching=false, t0=0, paused=0;
   var tag=$(".tag span",root), bar=$(".bar i",root);
-  var vids=[0,1].map(function(){
+  var slots=[0,1].map(function(){
+    var d=document.createElement("div"); d.className="sl";
     var v=document.createElement("video");
     v.muted=true; v.playsInline=true; v.preload="auto";
     v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("aria-hidden","true");
-    root.insertBefore(v, root.firstChild); return v;
+    d.appendChild(v); root.insertBefore(d, root.firstChild); return {d:d,v:v,clip:null};
   });
   function draw(){ // 全カットを一巡するまで同じカットは出さない。巡目の境目でも連続させない
     if(!bag.length){ bag=shuffle(clips); if(bag.length>1 && bag[0]===last) bag.push(bag.shift()); }
     last=bag.shift(); return last;
   }
-  var first=draw();
-  root.style.backgroundImage="url("+V+first.f+".jpg)";
+  function poster(c){ return c.p ? P+c.p+".jpg" : V+c.v+".jpg" }
+  var first=firstClip||draw(); last=first;
+  root.style.backgroundImage="url("+poster(first)+")";
   if(tag) tag.textContent=first.t;
   if(reduce) return;  // 動きを減らす設定の人には静止画のみ
 
   function show(clip){
     if(switching) return; switching=true;
-    var v=vids[idx], old=vids[1-idx];
-    var done=false;
+    var s=slots[idx], old=slots[1-idx], done=false;
     function go(){
       if(done) return; done=true;
-      v.className="z"+(1+Math.floor(Math.random()*4));
-      var p=v.play(); if(p&&p.catch) p.catch(function(){});
-      requestAnimationFrame(function(){ v.classList.add("on"); old.classList.remove("on"); });
+      s.clip=clip;
+      s.d.className="sl z"+(clip.v ? 1+Math.floor(Math.random()*2) : 1+Math.floor(Math.random()*4));
+      if(clip.v){ var p=s.v.play(); if(p&&p.catch) p.catch(function(){}); }
+      void s.d.offsetWidth;
+      s.d.classList.add("on"); old.d.classList.remove("on");
       if(tag){ tag.style.opacity=0; setTimeout(function(){tag.textContent=clip.t; tag.style.opacity=1},450); }
-      cur=v; idx=1-idx; switching=false;
-      setTimeout(function(){ if(old!==cur){ old.pause(); } }, FADE*1000+200);
+      cur=s; idx=1-idx; t0=performance.now(); switching=false;
+      setTimeout(function(){ if(old!==cur) old.v.pause(); }, FADE*1000+300);
     }
-    v.oncanplay=go;
-    v.onerror=function(){ switching=false; setTimeout(function(){show(draw())},600); };
-    v.src=V+clip.f+".mp4"; v.currentTime=0; v.load();
-    if(v.readyState>=3) go();
+    function fail(){ if(done) return; done=true; switching=false; setTimeout(function(){show(draw())},500); }
+    if(clip.v){
+      s.d.style.backgroundImage="none"; s.v.style.display="";
+      s.v.oncanplay=go; s.v.onerror=fail;
+      s.v.src=V+clip.v+".mp4"; s.v.load();
+    }else{
+      s.v.oncanplay=null; s.v.onerror=null; s.v.pause(); s.v.style.display="none";
+      var im=new Image(); im.onload=function(){ s.d.style.backgroundImage="url("+im.src+")"; go(); }; im.onerror=fail;
+      im.src=P+clip.p+".jpg";
+    }
   }
   function tick(){
     if(!visible || !cur || switching) return;
-    var d=Math.min(cur.duration||MAXLEN, MAXLEN), t=cur.currentTime;
+    var d=MAXLEN, t=(performance.now()-t0)/1000;
+    if(cur.clip.v){ d=Math.min(cur.v.duration||MAXLEN, MAXLEN); t=cur.v.currentTime; }
     if(bar) bar.style.width=Math.min(100, t/(d-FADE)*100)+"%";
-    if(t >= d-FADE || cur.ended) show(draw());
+    if(t >= d-FADE || (cur.clip.v && cur.v.ended)) show(draw());
   }
-  function start(){ if(timer) return; timer=setInterval(tick,120); if(!cur) show(first); else { var p=cur.play(); if(p&&p.catch)p.catch(function(){}); } }
-  function stop(){ clearInterval(timer); timer=null; vids.forEach(function(v){v.pause()}); }
+  function start(){
+    if(timer) return; timer=setInterval(tick,120);
+    if(!cur) show(first);
+    else { if(paused){ t0+=performance.now()-paused; paused=0; } if(cur.clip.v){ var p=cur.v.play(); if(p&&p.catch)p.catch(function(){}); } }
+  }
+  function stop(){ if(!timer) return; clearInterval(timer); timer=null; paused=performance.now(); slots.forEach(function(s){s.v.pause()}); }
   new IntersectionObserver(function(es){
     visible=es[0].isIntersecting; if(visible && !document.hidden) start(); else stop();
   },{threshold:.15}).observe(root);
@@ -534,10 +561,11 @@ function Montage(root, clips){
 }
 
 var portrait = window.matchMedia("(max-aspect-ratio: 3/4)").matches;
-// スマホ縦持ちではタテ動画を中心に、内観のヨコ動画も混ぜる
-new Montage($("#mHero"), portrait ? CLIPS.tall.concat(CLIPS.wide.slice(3,7)) : CLIPS.wide);
-new Montage($("#mConcept"), CLIPS.tall);
-new Montage($("#mSpace"), CLIPS.wide.slice(3));
+// トップ：1枚目はネオンのカウンター（スマホ縦は夜の入口）で固定、以降はランダム
+if(portrait) new Montage($("#mHero"), [T.n1,T.b1,T.b2,T.b3,T.v2,T.v3,T.v4], T.n1);
+else         new Montage($("#mHero"), [W.n3,W.n2,W.neon,W.ctr,W.btl,W.glass,W.sign,W.v4,W.v6,W.v8,W.v10], W.n3);
+new Montage($("#mConcept"), [T.n1,T.v2,T.b1,T.v3,T.b2,T.v4,T.b4]);
+new Montage($("#mSpace"), [W.v4,W.v5,W.v6,W.v7,W.v8,W.v9,W.v10,W.n2,W.tbl,W.ctr]);
 
 /* ---------- header / menu ---------- */
 var hd=$("#hd");
@@ -556,7 +584,7 @@ $("#yr").textContent = new Date().getFullYear();
 $("#gmap").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((S.name||"")+" "+String(S.address||"").replace(/^〒[\d-]+\s*/,""));
 if(S.mapEmbed){
   var mf=document.createElement("iframe"); mf.src=S.mapEmbed; mf.loading="lazy"; mf.title="地図";
-  mf.referrerPolicy="no-referrer-when-downgrade"; var mb=$("#mapbox"); mb.textContent=""; mb.appendChild(mf);
+  mf.referrerPolicy="no-referrer-when-downgrade"; var mb=$("#mapbox"); mb.classList.remove("photo"); mb.textContent=""; mb.appendChild(mf);
 }
 
 // news
@@ -589,21 +617,29 @@ var sns=$("#sns");
   if(!S[k[0]]) return; var a=el("a","",k[1]); a.href=S[k[0]]; a.target="_blank"; a.rel="noopener"; sns.appendChild(a);
 });
 
-// cast placeholders
+// cast silhouettes（顔出しなし・逆光のシルエット）
+var BODY=['M20 400C22 346 70 326 120 316 132 313 136 300 136 284L164 284C164 300 168 313 180 316 230 326 278 346 280 400Z','M150 152c27 0 47 26 47 62 0 38-21 64-47 64s-47-26-47-64c0-36 20-62 47-62Z'];
+var HAIR=[
+ 'M150 138C94 138 86 196 89 242 92 300 80 340 68 376L120 376C112 332 105 300 105 246L195 246C195 300 188 332 180 376L232 376C220 340 208 300 211 242 214 196 206 138 150 138Z',
+ 'M150 140C90 140 84 200 90 252 93 278 100 294 114 300L112 226 188 226 186 300C200 294 207 278 210 252 216 200 210 140 150 140Z',
+ 'M150 144C98 144 92 200 98 238L202 238C208 200 202 144 150 144Z M190 160C250 142 268 214 246 300 242 320 222 322 226 300 234 250 226 208 194 198Z',
+ 'M150 146C98 146 92 200 98 238L202 238C208 200 202 146 150 146Z M150 92a32 32 0 1 0 .1 0Z'
+];
+var BOW='M150 122C138 108 116 106 114 120 112 133 136 132 150 122 164 112 186 106 188 120 190 133 164 132 150 122M150 122 138 148M150 122 164 146';
 var cs=$("#casts");
-for(var i=0;i<4;i++){
-  var c=el("div","cs");
-  c.innerHTML='<svg viewBox="0 0 400 250" aria-hidden="true"><path d="M200 92 C150 40 62 28 50 80 C40 128 130 126 200 92 C270 56 350 28 356 82 C362 130 270 126 200 92 M200 92 C184 140 156 186 118 238 M200 92 C224 138 252 178 292 232"/></svg><span>COMING SOON</span>';
+HAIR.forEach(function(h,i){
+  var c=el("div","cs c"+i);
+  c.innerHTML='<svg viewBox="34 76 232 324" aria-hidden="true">'+BODY.concat(h.split(" M").map(function(x,k){return k?"M"+x:x})).map(function(d){return '<path class="b" d="'+d+'"/>'}).join("")+(i===3?'<path class="r" d="'+BOW+'"/>':'')+'</svg><p class="cap"><b>Secret</b><span>CAST '+('0'+(i+1))+'</span></p>';
   cs.appendChild(c);
-}
+});
 
 /* ---------- gallery + lightbox ---------- */
 var PHOTOS=[
- ["0209","リボンのネオンアート"],["0195","Rivonオリジナルボトル"],["0217","カウンター席"],
- ["0184","シャンパンボトル"],["0182","テーブル席"],["0193","カウンターとネオン"],
+ ["n3","ネオンが光るカウンター"],["n1","夜のエントランス"],["0209","リボンのネオンアート"],["n2","テーブル席"],["0195","Rivonオリジナルボトル"],["0217","カウンター席"],
+ ["0184","シャンパンボトル"],["0193","カウンターとネオン"],
  ["0197","ボトルとリボン"],["0187","テーブル席全景"],["0210","ネオンリボン"],
  ["0199","シャンパン各種"],["0194","カウンターの一杯"],["0170","入口の看板"],
- ["0185","オリジナルボトル"],["0183","ソファ席"],["0203","ゲーム各種"],["0173","エントランス"]
+ ["0185","オリジナルボトル"],["0183","ソファ席"],["0203","ゲーム各種"]
 ];
 var gal=$("#gal"), lb=$("#lb"), lbi=$("img",lb), gi=0;
 PHOTOS.forEach(function(p,i){
