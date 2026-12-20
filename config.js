@@ -19,10 +19,11 @@ window.SHOP = {
   closed:  "不定休",                         // 定休日
   payment: "現金 / 各種クレジットカード / QR決済",
 
-  /* SNS・予約リンク（無いものは "" のままにすると非表示になります） */
-  instagram: "",   // 例: "https://www.instagram.com/xxxx/"
-  line:      "",   // 例: "https://lin.ee/xxxx"
-  x:         "",   // 例: "https://x.com/xxxx"
+  /* SNSリンク：" " の中にURLを貼ると、ボタンが押せるようになります。
+     "" のままの間は「準備中」と表示されます。 */
+  instagram: "",   // 例: "https://www.instagram.com/アカウント名/"
+  line:      "",   // 例: "https://lin.ee/xxxxxxx"（公式LINEの友だち追加URL）
+  tiktok:    "",   // 例: "https://www.tiktok.com/@アカウント名"
 
   /* Googleマップの埋め込みURL（Googleマップ →「共有」→「地図を埋め込む」の src="..." の中身）
      "" のままだと住所からの検索リンクのみ表示します。 */

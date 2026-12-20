@@ -240,6 +240,26 @@ section{position:relative}
 .btn.fill:hover{filter:brightness(1.12)}
 .btn small{font-family:var(--serif);letter-spacing:.14em;font-size:15px}
 
+/* sns */
+.snsec{background:var(--bg2);padding:clamp(64px,8vw,110px) 0}
+.snsg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.snsg a{position:relative;display:flex;align-items:center;gap:18px;padding:26px 24px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.025);transition:.4s;overflow:hidden}
+.snsg a::before{content:"";position:absolute;inset:0;background:var(--c);opacity:0;transition:.4s}
+.snsg a>*{position:relative}
+.snsg svg{width:44px;height:44px;flex:none;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.snsg b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:.16em;line-height:1.3}
+.snsg span{display:block;font-size:12px;color:var(--mute);letter-spacing:.08em;transition:.4s}
+.snsg i{margin-left:auto;font-style:normal;font-family:var(--serif);font-size:22px;color:var(--pink);transition:.4s}
+.snsg a[href]:hover{border-color:transparent;transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.snsg a[href]:hover::before{opacity:1}
+.snsg a[href]:hover span,.snsg a[href]:hover i{color:#fff}
+.snsg a[href]:hover i{transform:translateX(4px)}
+.snsg a:not([href]){opacity:.55;cursor:default}
+.snsg .ig{--c:linear-gradient(45deg,#f9a03c,#e1306c 50%,#833ab4)}
+.snsg .ln{--c:#06c755}
+.snsg .tt{--c:linear-gradient(135deg,#111 30%,#fe2c55 100%)}
+@media (max-width:860px){.snsg{grid-template-columns:1fr;gap:10px}.snsg a{padding:18px 20px}}
+
 /* access */
 .access{background:var(--bg)}
 .access .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -423,6 +443,18 @@ section{position:relative}
   </div></div>
 </section>
 
+<!-- ================= SNS ================= -->
+<section class="snsec" id="sns-links">
+  <div class="wrap">
+    <div class="ttl rv"><p class="en">Follow us</p><p class="jp">最新情報はSNSで</p></div>
+    <div class="snsg rv">
+      <a class="ig" data-sns="instagram"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7.5"/><circle cx="33.2" cy="14.8" r="1" fill="#fff"/></svg><div><b>Instagram</b><span>お店の日常・イベント情報</span></div><i>→</i></a>
+      <a class="ln" data-sns="line"><svg viewBox="0 0 48 48"><path d="M24 8C14 8 6 14.6 6 22.8c0 7 5.8 12.8 13.8 14.2l-.8 5 7-4.6C35.400 36.800 42 30.600 42 22.800 42 14.600 34 8 24 8Z"/><path d="M15 19v7h3.400M21.600 19v7M25 26v-7l5 7v-7M36.400 19H33v7h3.400M33 22.500h3"/></svg><div><b>LINE</b><span>公式LINE・ご予約・お問い合わせ</span></div><i>→</i></a>
+      <a class="tt" data-sns="tiktok"><svg viewBox="0 0 48 48"><path d="M27 7v22.500a7 7 0 1 1-7-7M27 7c.400 5 4 9 9.500 9.500"/></svg><div><b>TikTok</b><span>ショート動画を配信中</span></div><i>→</i></a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= ACCESS ================= -->
 <section class="sec access" id="access">
   <div class="wrap">
@@ -493,7 +525,7 @@ var T = { // タテ
 };
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var FADE = 1.2;      // 切り替えの重なり（秒）
-var MAXLEN = 4.8;    // 1カットの長さ（秒）
+var MAXLEN = 4.6;    // 1カットの長さ（秒）
 
 function Montage(root, clips, firstClip){
   if(!root) return;
@@ -522,7 +554,7 @@ function Montage(root, clips, firstClip){
     function go(){
       if(done) return; done=true;
       s.clip=clip;
-      s.d.className="sl z"+(clip.v ? 1+Math.floor(Math.random()*2) : 1+Math.floor(Math.random()*4));
+      s.d.className="sl z"+(clip.v ? 1 : 1+Math.floor(Math.random()*4));
       if(clip.v){ var p=s.v.play(); if(p&&p.catch) p.catch(function(){}); }
       void s.d.offsetWidth;
       s.d.classList.add("on"); old.d.classList.remove("on");
@@ -611,10 +643,15 @@ var pn=$("#pnotes"); (S.priceNotes||[]).forEach(function(x){ pn.appendChild(el("
 var rc=$("#rec");
 (S.recruit||[]).forEach(function(r){ var d=el("div"); d.appendChild(el("dt","",r.k)); d.appendChild(el("dd","",r.v)); rc.appendChild(d); });
 
-// sns
+// sns（URLが未設定のものは「準備中」表示）
 var sns=$("#sns");
-[["instagram","INSTAGRAM"],["line","LINE"],["x","X"]].forEach(function(k){
+[["instagram","INSTAGRAM"],["line","LINE"],["tiktok","TIKTOK"]].forEach(function(k){
   if(!S[k[0]]) return; var a=el("a","",k[1]); a.href=S[k[0]]; a.target="_blank"; a.rel="noopener"; sns.appendChild(a);
+});
+$$("[data-sns]").forEach(function(a){
+  var u=S[a.getAttribute("data-sns")];
+  if(u){ a.href=u; a.target="_blank"; a.rel="noopener"; }
+  else { $("span",a).textContent="準備中"; $("i",a).textContent=""; a.setAttribute("aria-disabled","true"); }
 });
 
 // cast silhouettes（顔出しなし・逆光のシルエット）
