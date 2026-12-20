@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BAR Rivon（バー リボン）｜ガールズバー 公式サイト</title>
+<meta name="description" content="ガールズバー BAR Rivon（リボン）公式サイト。ピンクのネオンリボンが灯る大人の隠れ家。カウンター席・テーブル席完備。料金システム、店内写真、アクセス、求人情報はこちら。">
+<meta name="theme-color" content="#0b0709">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BAR Rivon｜ガールズバー 公式サイト">
+<meta property="og:description" content="ピンクのネオンリボンが灯る、大人の隠れ家。">
+<meta property="og:image" content="assets/img/0209.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0709; --bg2:#140b11; --bg3:#1d1019;
+  --line:rgba(255,255,255,.10);
+  --text:#f4eaef; --mute:#b9a6b0;
+  --pink:#ff8fc4; --neon:#ff5fae; --rose:#ffd3e6;
+  --gold:#c9a56a; --gold2:#e9d2a4;
+  --serif:"Cormorant Garamond","Shippori Mincho",serif;
+  --mincho:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --script:"Pinyon Script","Cormorant Garamond",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.9;letter-spacing:.04em;overflow-x:hidden;font-variant-numeric:lining-nums}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+::selection{background:var(--neon);color:#fff}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+
+/* ---------- header ---------- */
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,44px);transition:background .4s,padding .4s,backdrop-filter .4s}
+.hd.is-solid{background:rgba(11,7,9,.82);backdrop-filter:blur(12px);padding-block:10px;border-bottom:1px solid var(--line)}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo b{font-family:var(--script);font-weight:400;font-size:34px;letter-spacing:.02em}
+.logo i{font-family:var(--serif);font-style:normal;font-size:9px;letter-spacing:.5em;margin-top:2px;padding-left:.5em;color:var(--gold2)}
+.nav{display:flex;gap:clamp(14px,2.2vw,30px);align-items:center}
+.nav a{font-family:var(--serif);font-size:14px;letter-spacing:.22em;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--pink);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .cta{border:1px solid var(--pink);padding:8px 20px;border-radius:99px;color:var(--rose)}
+.nav .cta::after{display:none}
+.nav .cta:hover{background:var(--neon);border-color:var(--neon);color:#fff;box-shadow:0 0 24px rgba(255,95,174,.55)}
+.burger{display:none;width:44px;height:44px;position:relative;z-index:60}
+.burger span{position:absolute;left:10px;right:10px;height:1px;background:#fff;transition:.35s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:26px}
+.menu-open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:22px;transform:rotate(-45deg)}
+
+/* ---------- montage (video switcher) ---------- */
+.montage{position:relative;overflow:hidden;background:#000 center/cover no-repeat}
+.montage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;will-change:opacity,transform}
+.montage video.on{opacity:1}
+.montage video.z1{animation:zin 7s linear both}
+.montage video.z2{animation:zout 7s linear both}
+.montage video.z3{animation:panl 7s linear both}
+.montage video.z4{animation:panr 7s linear both}
+@keyframes zin{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+@keyframes zout{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+@keyframes panl{from{transform:scale(1.1) translateX(1.8%)}to{transform:scale(1.1) translateX(-1.8%)}}
+@keyframes panr{from{transform:scale(1.1) translateX(-1.8%)}to{transform:scale(1.1) translateX(1.8%)}}
+.montage .tag{position:absolute;z-index:3;font-family:var(--serif);font-size:11px;letter-spacing:.34em;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:10px}
+.montage .tag::before{content:"";width:28px;height:1px;background:var(--pink)}
+.montage .tag span{transition:opacity .5s}
+.montage .bar{position:absolute;z-index:3;left:0;bottom:0;height:2px;width:100%;background:rgba(255,255,255,.12)}
+.montage .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--gold2))}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:600px}
+.hero .montage{position:absolute;inset:0}
+.hero .shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+   radial-gradient(120% 80% at 50% 45%,rgba(11,7,9,.25) 0%,rgba(11,7,9,.72) 70%,rgba(11,7,9,.95) 100%),
+   linear-gradient(180deg,rgba(11,7,9,.55) 0%,rgba(40,8,26,.25) 40%,rgba(11,7,9,1) 100%)}
+.hero .tint{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(255,95,174,.28),rgba(60,10,60,.18));mix-blend-mode:soft-light;pointer-events:none}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .tag{left:clamp(18px,4vw,44px);bottom:34px}
+.hero-in{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px 60px}
+.bow{width:min(300px,58vw);overflow:visible;filter:drop-shadow(0 0 6px rgba(255,95,174,.9)) drop-shadow(0 0 22px rgba(255,95,174,.55))}
+.bow path{fill:none;stroke:#ffd9ec;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .3s cubic-bezier(.6,.1,.2,1) forwards,flick 6s 3.2s infinite}
+.bow path:nth-child(2){animation-delay:1.5s,3.6s}
+.bow path:nth-child(3){animation-delay:1.8s,4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flick{0%,100%{opacity:1}46%{opacity:1}47%{opacity:.45}48%{opacity:1}50%{opacity:.6}51%{opacity:1}}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(84px,15vw,170px);line-height:.9;margin-top:-18px;text-shadow:0 0 40px rgba(255,95,174,.45);opacity:0;animation:up 1.4s 1.2s forwards}
+.hero .sub{font-family:var(--serif);letter-spacing:.7em;padding-left:.7em;font-size:13px;color:var(--gold2);display:flex;align-items:center;gap:16px;opacity:0;animation:up 1.2s 1.6s forwards}
+.hero .sub::before,.hero .sub::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.hero .sub::after{transform:scaleX(-1)}
+.hero .copy{font-family:var(--mincho);font-size:clamp(15px,2.1vw,20px);letter-spacing:.3em;margin-top:34px;opacity:0;animation:up 1.2s 2s forwards}
+.hero .open{margin-top:26px;display:inline-flex;gap:12px;align-items:center;font-family:var(--serif);font-size:12px;letter-spacing:.34em;border:1px solid rgba(233,210,164,.55);color:var(--gold2);padding:9px 22px;border-radius:99px;opacity:0;animation:up 1.2s 2.3s forwards}
+.hero .open::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;z-index:4;right:clamp(18px,4vw,44px);bottom:30px;font-family:var(--serif);font-size:10px;letter-spacing:.4em;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7)}
+.scroll::after{content:"";width:1px;height:56px;background:linear-gradient(var(--pink),transparent);animation:sc 2s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- news ---------- */
+.news{border-block:1px solid var(--line);background:var(--bg2)}
+.news .wrap{display:flex;gap:28px;align-items:center;padding-block:16px}
+.news h2{font-family:var(--serif);font-weight:500;font-size:13px;letter-spacing:.34em;color:var(--pink);flex:none}
+.news ul{flex:1;height:1.9em;overflow:hidden;position:relative}
+.news li{position:absolute;inset:0;display:flex;gap:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(10px);transition:.6s}
+.news li.on{opacity:1;transform:none}
+.news time{font-family:var(--serif);color:var(--mute);letter-spacing:.12em}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:clamp(84px,11vw,150px) 0}
+.ttl{text-align:center;margin-bottom:clamp(40px,6vw,72px)}
+.ttl .en{font-family:var(--script);font-size:clamp(54px,8vw,86px);line-height:1;color:var(--rose);text-shadow:0 0 28px rgba(255,95,174,.4)}
+.ttl .jp{font-family:var(--mincho);font-size:13px;letter-spacing:.5em;padding-left:.5em;color:var(--gold2);margin-top:6px;display:flex;justify-content:center;align-items:center;gap:14px}
+.ttl .jp::before,.ttl .jp::after{content:"";width:34px;height:1px;background:var(--gold);opacity:.6}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+/* concept */
+.concept{background:radial-gradient(60% 50% at 85% 20%,rgba(255,95,174,.12),transparent 70%),var(--bg)}
+.concept .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,84px);align-items:center}
+.frame{position:relative;aspect-ratio:9/14;border-radius:200px 200px 6px 6px;overflow:hidden;box-shadow:0 0 0 1px rgba(201,165,106,.55),0 0 0 9px var(--bg),0 0 0 10px rgba(201,165,106,.3),0 30px 80px rgba(255,95,174,.18)}
+.frame .montage{position:absolute;inset:0}
+.frame .tag{left:22px;bottom:22px}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,7,9,.7));pointer-events:none;z-index:2}
+.concept h3{font-family:var(--mincho);font-weight:500;font-size:clamp(21px,2.7vw,31px);line-height:1.8;letter-spacing:.1em}
+.concept h3 em{font-style:normal;color:var(--pink);text-shadow:0 0 18px rgba(255,95,174,.6)}
+.concept p{margin-top:26px;color:#dccfd6}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px}
+.points li{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:20px 12px;text-align:center;border-radius:4px}
+.points b{display:block;font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.3em;color:var(--gold2)}
+.points span{display:block;font-family:var(--mincho);font-size:15px;margin-top:6px;letter-spacing:.1em}
+
+/* space */
+.space{background:var(--bg2)}
+.wide{position:relative;aspect-ratio:21/9;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(201,165,106,.35)}
+.wide .montage{position:absolute;inset:0}
+.wide .tag{left:24px;bottom:22px}
+.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,9,.1),rgba(11,7,9,.55));z-index:2;pointer-events:none}
+.wide .cap{position:absolute;z-index:3;right:28px;bottom:20px;font-family:var(--script);font-size:clamp(30px,4.4vw,54px);color:#fff;text-shadow:0 0 24px rgba(255,95,174,.8)}
+.rooms{display:grid;gap:clamp(50px,7vw,96px);margin-top:clamp(50px,7vw,96px)}
+.room{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}
+.room:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.room:nth-child(even) .ph{order:2}
+.ph{position:relative}
+.ph img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.ph .sm{position:absolute;width:38%;aspect-ratio:4/5;right:-4%;bottom:-12%;border:6px solid var(--bg2);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.room:nth-child(even) .ph .sm{right:auto;left:-4%}
+.room .no{font-family:var(--serif);font-size:13px;letter-spacing:.4em;color:var(--pink)}
+.room h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,46px);letter-spacing:.1em;line-height:1.2;margin-top:6px}
+.room h4{font-family:var(--mincho);font-weight:500;font-size:14px;letter-spacing:.3em;color:var(--gold2);margin-top:4px}
+.room p{margin-top:20px;color:#dccfd6}
+
+/* system */
+.system{background:linear-gradient(180deg,var(--bg) 0%,#16070f 100%);overflow:hidden}
+.system::before{content:"";position:absolute;inset:0;background:url(assets/img/0209.jpg) center/cover;opacity:.16;filter:saturate(1.3)}
+.system .wrap{position:relative}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.plan{position:relative;padding:38px 28px 32px;text-align:center;background:rgba(11,7,9,.72);backdrop-filter:blur(6px);border:1px solid rgba(201,165,106,.5);border-radius:4px}
+.plan::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,165,106,.18);pointer-events:none}
+.plan .lab{font-family:var(--serif);font-size:12px;letter-spacing:.42em;color:var(--pink)}
+.plan h3{font-family:var(--mincho);font-weight:500;font-size:19px;letter-spacing:.24em;margin-top:4px}
+.plan .tm{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.2em;border:1px solid var(--line);border-radius:99px;padding:2px 16px;color:var(--rose)}
+.plan .pr{font-family:var(--serif);font-size:clamp(52px,7vw,70px);line-height:1.15;color:var(--gold2);margin-top:6px}
+.plan .pr small{font-family:var(--mincho);font-size:17px;margin-left:4px}
+.plan .nt{font-size:13px;color:var(--rose);letter-spacing:.14em}
+.sys2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.card{background:rgba(11,7,9,.72);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:4px;padding:30px 28px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:14px;letter-spacing:.36em;color:var(--pink);margin-bottom:12px}
+.card h3 span{font-family:var(--mincho);font-size:12px;color:var(--mute);letter-spacing:.2em;margin-left:12px}
+.rows li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.rows li:last-child{border:0}
+.rows li i{flex:1;border-bottom:1px dotted rgba(255,255,255,.18);transform:translateY(-4px)}
+.rows li b{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--gold2);letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid rgba(255,143,196,.4);color:var(--rose);border-radius:99px;padding:3px 16px;font-size:13px}
+.notes{margin-top:22px;font-size:12.5px;color:var(--mute)}
+.notes li{padding-left:1.2em;text-indent:-1.2em}
+.notes li::before{content:"※"}
+.sample{margin:0 auto 24px;width:fit-content;font-size:12px;letter-spacing:.1em;color:#1a0b12;background:var(--gold2);padding:4px 18px;border-radius:99px}
+
+/* gallery */
+.gallery{background:var(--bg)}
+.gal{columns:3;column-gap:12px}
+.gal button{display:block;width:100%;margin-bottom:12px;overflow:hidden;border-radius:3px;position:relative;break-inside:avoid}
+.gal img{width:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.gal button::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,143,196,0);transition:.4s}
+.gal button:hover img{transform:scale(1.06);filter:brightness(1.12)}
+.gal button:hover::after{box-shadow:inset 0 0 0 1px rgba(255,143,196,.8),inset 0 0 40px rgba(255,95,174,.25)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,3,5,.95);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:86vh;object-fit:contain;box-shadow:0 0 80px rgba(255,95,174,.2)}
+.lb button{position:absolute;width:56px;height:56px;font-family:var(--serif);font-size:30px;color:#fff;opacity:.8}
+.lb button:hover{opacity:1;color:var(--pink)}
+.lb .x{top:14px;right:14px}.lb .p{left:8px;top:50%;margin-top:-28px}.lb .n{right:8px;top:50%;margin-top:-28px}
+
+/* cast */
+.cast{background:var(--bg2)}
+.cast .lead{text-align:center;max-width:560px;margin:-20px auto 44px;color:#dccfd6}
+.casts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cs{aspect-ratio:3/4;border-radius:4px;border:1px solid var(--line);background:radial-gradient(80% 60% at 50% 30%,rgba(255,95,174,.16),transparent 70%),var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.cs svg{width:46%;opacity:.75;filter:drop-shadow(0 0 8px rgba(255,95,174,.7))}
+.cs svg path{fill:none;stroke:var(--pink);stroke-width:4;stroke-linecap:round}
+.cs span{font-family:var(--serif);font-size:12px;letter-spacing:.4em;color:var(--gold2)}
+
+/* recruit */
+.recruit{background:#000}
+.recruit .bgi{position:absolute;inset:0;background:url(assets/img/0184.jpg) center 60%/cover;opacity:.5}
+.recruit .bgi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,9,.96) 0%,rgba(11,7,9,.8) 55%,rgba(11,7,9,.35) 100%)}
+.recruit .wrap{position:relative}
+.recruit .ttl{text-align:left}.recruit .ttl .jp{justify-content:flex-start}.recruit .ttl .jp::before{display:none}
+.recruit .box{max-width:620px}
+.recruit h3{font-family:var(--mincho);font-weight:500;font-size:clamp(20px,2.8vw,28px);letter-spacing:.14em;line-height:1.8}
+.recruit dl{margin-top:28px;border-top:1px solid var(--line)}
+.recruit dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.recruit dt{font-family:var(--mincho);color:var(--gold2);letter-spacing:.3em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--pink);border-radius:99px;padding:13px 34px;font-family:var(--mincho);letter-spacing:.2em;transition:.35s}
+.btn:hover{background:var(--neon);border-color:var(--neon);box-shadow:0 0 30px rgba(255,95,174,.55)}
+.btn.fill{background:linear-gradient(135deg,#ff5fae,#d93c8f);border-color:transparent}
+.btn.fill:hover{filter:brightness(1.12)}
+.btn small{font-family:var(--serif);letter-spacing:.14em;font-size:15px}
+
+/* access */
+.access{background:var(--bg)}
+.access .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:start}
+.mapbox{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(201,165,106,.35)}
+.mapbox img,.mapbox iframe{width:100%;height:100%;object-fit:cover;border:0}
+.mapbox iframe{filter:grayscale(.3) contrast(1.05)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.thumbs img{aspect-ratio:3/2;object-fit:cover;border-radius:3px;width:100%}
+.info div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info div:first-child{border-top:1px solid var(--line)}
+.info dt{font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:var(--pink);padding-top:2px}
+.info dd b{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:.08em;color:var(--gold2)}
+
+/* footer */
+.ft{background:#060305;border-top:1px solid var(--line);text-align:center;padding:64px 20px 110px}
+.ft .logo b{font-size:54px}.ft .logo i{font-size:10px}
+.ft .sns{display:flex;justify-content:center;gap:12px;margin-top:26px}
+.ft .sns a{font-family:var(--serif);font-size:12px;letter-spacing:.3em;border:1px solid var(--line);border-radius:99px;padding:6px 20px}
+.ft .sns a:hover{border-color:var(--pink);color:var(--pink)}
+.ft .age{margin:30px auto 0;max-width:560px;font-size:12px;color:var(--mute);line-height:1.9}
+.ft .cp{margin-top:22px;font-family:var(--serif);font-size:11px;letter-spacing:.24em;color:#7d6a74}
+
+/* mobile dock */
+.dock{position:fixed;z-index:40;left:0;right:0;bottom:0;display:none;grid-template-columns:repeat(3,1fr);background:rgba(11,7,9,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(201,165,106,.4);padding-bottom:env(safe-area-inset-bottom)}
+.dock a{padding:11px 0 9px;text-align:center;font-family:var(--serif);font-size:12px;letter-spacing:.26em;border-left:1px solid var(--line)}
+.dock a:first-child{border:0}
+.dock a small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.1em;color:var(--mute);line-height:1.3}
+.dock a.hot{color:var(--rose)}
+
+@media (max-width:860px){
+  body{font-size:14px}
+  .burger{display:block}
+  .nav{position:fixed;inset:0;z-index:55;flex-direction:column;justify-content:center;gap:26px;background:rgba(11,7,9,.97);opacity:0;pointer-events:none;transition:opacity .4s}
+  .nav a{font-size:20px}
+  .menu-open .nav{opacity:1;pointer-events:auto}
+  .concept .grid,.room,.room:nth-child(even),.access .grid,.sys2{grid-template-columns:1fr}
+  .room:nth-child(even) .ph{order:0}
+  .frame{max-width:340px;margin-inline:auto;width:100%}
+  .ph{margin-bottom:9%}
+  .wide{aspect-ratio:16/10}
+  .gal{columns:2;column-gap:8px}.gal button{margin-bottom:8px}
+  .casts{grid-template-columns:repeat(2,1fr)}
+  .dock{display:grid}
+  .scroll{display:none}
+  .hero .tag{bottom:22px}
+  .news .wrap{gap:16px}
+  .recruit .bgi::after{background:rgba(11,7,9,.84)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <a href="#top" class="logo" aria-label="BAR Rivon"><b>Rivon</b><i>BAR</i></a>
+  <nav class="nav" id="nav">
+    <a href="#concept">CONCEPT</a>
+    <a href="#space">SPACE</a>
+    <a href="#system">SYSTEM</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#cast">CAST</a>
+    <a href="#recruit">RECRUIT</a>
+    <a href="#access" class="cta">ACCESS</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="メニュー"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="montage" id="mHero"><div class="tag"><span></span></div><div class="bar"><i></i></div></div>
+  <div class="tint"></div><div class="shade"></div><div class="grain"></div>
+  <div class="hero-in">
+    <svg class="bow" viewBox="0 0 400 250" aria-hidden="true">
+      <path pathLength="1" d="M200 92 C150 40 62 28 50 80 C40 128 130 126 200 92 C270 56 350 28 356 82 C362 130 270 126 200 92"/>
+      <path pathLength="1" d="M200 92 C184 140 156 186 118 238"/>
+      <path pathLength="1" d="M200 92 C224 138 252 178 292 232"/>
+    </svg>
+    <h1>Rivon</h1>
+    <p class="sub">GIRLS BAR</p>
+    <p class="copy">今夜、リボンをほどく場所。</p>
+    <p class="open">NEW OPEN</p>
+  </div>
+  <div class="scroll">SCROLL</div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<div class="news"><div class="wrap"><h2>NEWS</h2><ul id="news"></ul></div></div>
+
+<!-- ================= CONCEPT ================= -->
+<section class="sec concept" id="concept">
+  <div class="wrap">
+    <div class="grid">
+      <div class="frame rv"><div class="montage" id="mConcept"><div class="tag"><span></span></div></div></div>
+      <div>
+        <div class="ttl rv" style="text-align:left;margin-bottom:28px"><p class="en">Concept</p><p class="jp" style="justify-content:flex-start">コンセプト</p></div>
+        <h3 class="rv d1">ピンクの<em>ネオンリボン</em>が灯る、<br>大人のための隠れ家。</h3>
+        <p class="rv d2">扉を開けると、黒を基調にした落ち着いた空間に、壁いっぱいのリボンのネオンアートがやわらかく光ります。<br>カウンター越しの会話とお酒を、肩ひじ張らずに楽しめるガールズバーです。はじめての方も、おひとりでも、お気軽にお立ち寄りください。</p>
+        <ul class="points rv d3">
+          <li><b>POINT 01</b><span>明朗会計</span></li>
+          <li><b>POINT 02</b><span>おひとり様歓迎</span></li>
+          <li><b>POINT 03</b><span>団体・貸切OK</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPACE ================= -->
+<section class="sec space" id="space">
+  <div class="wrap">
+    <div class="ttl rv"><p class="en">Space</p><p class="jp">店内のご案内</p></div>
+    <div class="wide rv"><div class="montage" id="mSpace"><div class="tag"><span></span></div><div class="bar"><i></i></div></div><p class="cap">Inside Rivon</p></div>
+
+    <div class="rooms">
+      <article class="room">
+        <div class="ph rv"><img src="assets/img/0219.jpg" alt="リボンのネオンアートが光るカウンター席" loading="lazy"><img class="sm" src="assets/img/0195.jpg" alt="Rivonのロゴ入りボトル" loading="lazy"></div>
+        <div class="rv d1"><p class="no">01</p><h3>Counter</h3><h4>カウンター席</h4>
+          <p>お店の主役は、リボンのネオンアートを正面に望むカウンター。キャストとの距離が近く、会話をいちばん楽しめる特等席です。おひとりでふらっと寄る一杯にもぴったり。</p></div>
+      </article>
+      <article class="room">
+        <div class="ph rv"><img src="assets/img/0183.jpg" alt="ソファのテーブル席" loading="lazy"><img class="sm" src="assets/img/0203.jpg" alt="ボードゲームやトランプ" loading="lazy"></div>
+        <div class="rv d1"><p class="no">02</p><h3>Table</h3><h4>テーブル席</h4>
+          <p>ゆったり座れるソファのテーブル席もご用意。ご友人同士や会社の二次会など、グループでのご利用に。トランプやゲームも置いているので、みんなでわいわい盛り上がれます。</p></div>
+      </article>
+      <article class="room">
+        <div class="ph rv"><img src="assets/img/0185.jpg" alt="Rivonオリジナルのシャンパンボトル" loading="lazy"><img class="sm" src="assets/img/0199.jpg" alt="シャンパン各種" loading="lazy"></div>
+        <div class="rv d1"><p class="no">03</p><h3>Champagne</h3><h4>シャンパン・ボトル</h4>
+          <p>お祝いの夜には、Rivonのロゴが入ったオリジナルボトルやシャンパンを。誕生日や記念日のサプライズもお気軽にご相談ください。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTEM ================= -->
+<section class="sec system" id="system">
+  <div class="wrap">
+    <div class="ttl rv"><p class="en">System</p><p class="jp">料金システム</p></div>
+    <p class="sample rv" id="sample" hidden>※ 料金・店舗情報はサンプル表示です</p>
+    <div class="plans rv" id="plans"></div>
+    <div class="sys2">
+      <div class="card rv d1"><h3>MENU<span>その他の料金</span></h3><ul class="rows" id="extras"></ul></div>
+      <div class="card rv d2"><h3>FREE DRINK<span>飲み放題メニュー</span></h3><ul class="chips" id="drinks"></ul><ul class="notes" id="pnotes"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="sec gallery" id="gallery">
+  <div class="wrap">
+    <div class="ttl rv"><p class="en">Gallery</p><p class="jp">フォトギャラリー</p></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<!-- ================= CAST ================= -->
+<section class="sec cast" id="cast">
+  <div class="wrap">
+    <div class="ttl rv"><p class="en">Cast</p><p class="jp">キャスト</p></div>
+    <p class="lead rv">キャストのご紹介はただいま準備中です。<br>公開まで、どうぞお楽しみに。</p>
+    <div class="casts rv" id="casts"></div>
+  </div>
+</section>
+
+<!-- ================= RECRUIT ================= -->
+<section class="sec recruit" id="recruit">
+  <div class="bgi"></div>
+  <div class="wrap"><div class="box">
+    <div class="ttl rv"><p class="en">Recruit</p><p class="jp">オープニングキャスト募集</p></div>
+    <h3 class="rv">オープンしたばかりのお店で、<br>いっしょに働きませんか。</h3>
+    <dl class="rv d1" id="rec"></dl>
+    <div class="btns rv d2">
+      <a class="btn fill" data-tel>電話で応募 <small data-telnum></small></a>
+      <a class="btn" data-line hidden>LINEで応募</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= ACCESS ================= -->
+<section class="sec access" id="access">
+  <div class="wrap">
+    <div class="ttl rv"><p class="en">Access</p><p class="jp">店舗情報・アクセス</p></div>
+    <div class="grid">
+      <div class="rv">
+        <div class="mapbox" id="mapbox"><img src="assets/img/0170.jpg" alt="BAR Rivon 入口と看板" loading="lazy"></div>
+        <div class="thumbs"><img src="assets/img/0171.jpg" alt="外観" loading="lazy"><img src="assets/img/0173.jpg" alt="入口" loading="lazy"><img src="assets/img/0176.jpg" alt="建物外観" loading="lazy"></div>
+      </div>
+      <div class="rv d1">
+        <dl class="info">
+          <div><dt>NAME</dt><dd data-f="name"></dd></div>
+          <div><dt>TEL</dt><dd><a data-tel><b data-telnum></b></a></dd></div>
+          <div><dt>ADDRESS</dt><dd><span data-f="address"></span><br><span data-f="area"></span></dd></div>
+          <div><dt>OPEN</dt><dd data-f="hours"></dd></div>
+          <div><dt>CLOSED</dt><dd data-f="closed"></dd></div>
+          <div><dt>PAYMENT</dt><dd data-f="payment"></dd></div>
+        </dl>
+        <div class="btns">
+          <a class="btn" id="gmap" target="_blank" rel="noopener">Googleマップで開く</a>
+        </div>
+        <p class="notes" style="margin-top:18px">黒地に白いリボンの「Rivon BAR」の看板が目印です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <a href="#top" class="logo"><b>Rivon</b><i>BAR</i></a>
+  <div class="sns" id="sns"></div>
+  <p class="age">20歳未満の方のご入店・飲酒は固くお断りしております。<br>お車・バイクでお越しのお客様へのアルコールのご提供はできません。</p>
+  <p class="cp">© <span id="yr"></span> BAR Rivon</p>
+</footer>
+
+<nav class="dock">
+  <a data-tel class="hot">TEL<small>お電話</small></a>
+  <a href="#system">SYSTEM<small>料金</small></a>
+  <a href="#access">ACCESS<small>アクセス</small></a>
+</nav>
+
+<div class="lb" id="lb" role="dialog" aria-label="写真拡大"><button class="x" aria-label="閉じる">×</button><button class="p" aria-label="前へ">‹</button><img alt=""><button class="n" aria-label="次へ">›</button></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var S = window.SHOP || {};
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* =========================================================
+   動画モンタージュ：短いカットをランダム順でクロスフェード再生
+   ========================================================= */
+var V = "assets/video/";
+var CLIPS = {
+  wide: [
+    {f:"w01",t:"SIGN"},{f:"w02",t:"SIGN"},{f:"w03",t:"ENTRANCE"},
+    {f:"w04",t:"COUNTER"},{f:"w05",t:"RIBBON ART"},{f:"w06",t:"COUNTER"},
+    {f:"w07",t:"TABLE SEATS"},{f:"w08",t:"TABLE SEATS"},{f:"w09",t:"TABLE SEATS"},{f:"w10",t:"TABLE SEATS"}
+  ],
+  tall: [
+    {f:"t01",t:"ENTRANCE"},{f:"t02",t:"BACK BAR"},{f:"t03",t:"RIBBON ART"},{f:"t04",t:"RIBBON ART"}
+  ]
+};
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var FADE = 1.0;      // 切り替えの重なり（秒）
+var MAXLEN = 4.6;    // 1カットの最長（秒）
+
+function Montage(root, clips){
+  if(!root) return;
+  var self=this, bag=[], last=null, cur=null, idx=0, visible=false, timer=null, switching=false;
+  var tag=$(".tag span",root), bar=$(".bar i",root);
+  var vids=[0,1].map(function(){
+    var v=document.createElement("video");
+    v.muted=true; v.playsInline=true; v.preload="auto";
+    v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("aria-hidden","true");
+    root.insertBefore(v, root.firstChild); return v;
+  });
+  function draw(){ // 全カットを一巡するまで同じカットは出さない。巡目の境目でも連続させない
+    if(!bag.length){ bag=shuffle(clips); if(bag.length>1 && bag[0]===last) bag.push(bag.shift()); }
+    last=bag.shift(); return last;
+  }
+  var first=draw();
+  root.style.backgroundImage="url("+V+first.f+".jpg)";
+  if(tag) tag.textContent=first.t;
+  if(reduce) return;  // 動きを減らす設定の人には静止画のみ
+
+  function show(clip){
+    if(switching) return; switching=true;
+    var v=vids[idx], old=vids[1-idx];
+    var done=false;
+    function go(){
+      if(done) return; done=true;
+      v.className="z"+(1+Math.floor(Math.random()*4));
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+      requestAnimationFrame(function(){ v.classList.add("on"); old.classList.remove("on"); });
+      if(tag){ tag.style.opacity=0; setTimeout(function(){tag.textContent=clip.t; tag.style.opacity=1},450); }
+      cur=v; idx=1-idx; switching=false;
+      setTimeout(function(){ if(old!==cur){ old.pause(); } }, FADE*1000+200);
+    }
+    v.oncanplay=go;
+    v.onerror=function(){ switching=false; setTimeout(function(){show(draw())},600); };
+    v.src=V+clip.f+".mp4"; v.currentTime=0; v.load();
+    if(v.readyState>=3) go();
+  }
+  function tick(){
+    if(!visible || !cur || switching) return;
+    var d=Math.min(cur.duration||MAXLEN, MAXLEN), t=cur.currentTime;
+    if(bar) bar.style.width=Math.min(100, t/(d-FADE)*100)+"%";
+    if(t >= d-FADE || cur.ended) show(draw());
+  }
+  function start(){ if(timer) return; timer=setInterval(tick,120); if(!cur) show(first); else { var p=cur.play(); if(p&&p.catch)p.catch(function(){}); } }
+  function stop(){ clearInterval(timer); timer=null; vids.forEach(function(v){v.pause()}); }
+  new IntersectionObserver(function(es){
+    visible=es[0].isIntersecting; if(visible && !document.hidden) start(); else stop();
+  },{threshold:.15}).observe(root);
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) stop(); else if(visible) start(); });
+}
+
+var portrait = window.matchMedia("(max-aspect-ratio: 3/4)").matches;
+// スマホ縦持ちではタテ動画を中心に、内観のヨコ動画も混ぜる
+new Montage($("#mHero"), portrait ? CLIPS.tall.concat(CLIPS.wide.slice(3,7)) : CLIPS.wide);
+new Montage($("#mConcept"), CLIPS.tall);
+new Montage($("#mSpace"), CLIPS.wide.slice(3));
+
+/* ---------- header / menu ---------- */
+var hd=$("#hd");
+function onScroll(){ hd.classList.toggle("is-solid", window.scrollY>60) }
+window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+$("#burger").addEventListener("click",function(){document.body.classList.toggle("menu-open")});
+$$("#nav a").forEach(function(a){a.addEventListener("click",function(){document.body.classList.remove("menu-open")})});
+
+/* ---------- config → page ---------- */
+$$("[data-f]").forEach(function(e){ e.textContent = S[e.getAttribute("data-f")] || "" });
+$$("[data-telnum]").forEach(function(e){ e.textContent = S.tel || "" });
+$$("[data-tel]").forEach(function(e){ e.href = "tel:" + String(S.tel||"").replace(/[^0-9+]/g,"") });
+$$("[data-line]").forEach(function(e){ if(S.line){ e.href=S.line; e.hidden=false; e.target="_blank"; e.rel="noopener"; } });
+if(S.sample) $("#sample").hidden=false;
+$("#yr").textContent = new Date().getFullYear();
+$("#gmap").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((S.name||"")+" "+String(S.address||"").replace(/^〒[\d-]+\s*/,""));
+if(S.mapEmbed){
+  var mf=document.createElement("iframe"); mf.src=S.mapEmbed; mf.loading="lazy"; mf.title="地図";
+  mf.referrerPolicy="no-referrer-when-downgrade"; var mb=$("#mapbox"); mb.textContent=""; mb.appendChild(mf);
+}
+
+// news
+var nl=$("#news");
+(S.news||[]).forEach(function(n,i){ var li=el("li", i?"":"on"); li.appendChild(el("time","",n.date)); li.appendChild(el("span","",n.text)); nl.appendChild(li); });
+var ni=0, nls=$$("li",nl);
+if(nls.length>1 && !reduce) setInterval(function(){ nls[ni].classList.remove("on"); ni=(ni+1)%nls.length; nls[ni].classList.add("on"); },4200);
+
+// plans
+var pl=$("#plans");
+(S.plans||[]).forEach(function(p){
+  var d=el("div","plan");
+  d.appendChild(el("p","lab",p.label)); d.appendChild(el("h3","",p.title)); d.appendChild(el("p","tm",p.time));
+  var pr=el("p","pr",p.price); pr.appendChild(el("small","","円")); d.appendChild(pr);
+  if(p.note) d.appendChild(el("p","nt",p.note));
+  pl.appendChild(d);
+});
+var ex=$("#extras");
+(S.extras||[]).forEach(function(x){ var li=el("li"); li.appendChild(el("span","",x.title)); li.appendChild(el("i")); li.appendChild(el("b","",x.price)); ex.appendChild(li); });
+var dr=$("#drinks"); (S.freeDrinks||[]).forEach(function(x){ dr.appendChild(el("li","",x)) });
+var pn=$("#pnotes"); (S.priceNotes||[]).forEach(function(x){ pn.appendChild(el("li","",x)) });
+
+// recruit
+var rc=$("#rec");
+(S.recruit||[]).forEach(function(r){ var d=el("div"); d.appendChild(el("dt","",r.k)); d.appendChild(el("dd","",r.v)); rc.appendChild(d); });
+
+// sns
+var sns=$("#sns");
+[["instagram","INSTAGRAM"],["line","LINE"],["x","X"]].forEach(function(k){
+  if(!S[k[0]]) return; var a=el("a","",k[1]); a.href=S[k[0]]; a.target="_blank"; a.rel="noopener"; sns.appendChild(a);
+});
+
+// cast placeholders
+var cs=$("#casts");
+for(var i=0;i<4;i++){
+  var c=el("div","cs");
+  c.innerHTML='<svg viewBox="0 0 400 250" aria-hidden="true"><path d="M200 92 C150 40 62 28 50 80 C40 128 130 126 200 92 C270 56 350 28 356 82 C362 130 270 126 200 92 M200 92 C184 140 156 186 118 238 M200 92 C224 138 252 178 292 232"/></svg><span>COMING SOON</span>';
+  cs.appendChild(c);
+}
+
+/* ---------- gallery + lightbox ---------- */
+var PHOTOS=[
+ ["0209","リボンのネオンアート"],["0195","Rivonオリジナルボトル"],["0217","カウンター席"],
+ ["0184","シャンパンボトル"],["0182","テーブル席"],["0193","カウンターとネオン"],
+ ["0197","ボトルとリボン"],["0187","テーブル席全景"],["0210","ネオンリボン"],
+ ["0199","シャンパン各種"],["0194","カウンターの一杯"],["0170","入口の看板"],
+ ["0185","オリジナルボトル"],["0183","ソファ席"],["0203","ゲーム各種"],["0173","エントランス"]
+];
+var gal=$("#gal"), lb=$("#lb"), lbi=$("img",lb), gi=0;
+PHOTOS.forEach(function(p,i){
+  var b=el("button"); b.type="button"; b.setAttribute("aria-label",p[1]+"を拡大");
+  var im=new Image(); im.src="assets/img/"+p[0]+".jpg"; im.alt=p[1]; im.loading="lazy";
+  b.appendChild(im); b.addEventListener("click",function(){open(i)}); gal.appendChild(b);
+});
+function open(i){ gi=(i+PHOTOS.length)%PHOTOS.length; lbi.src="assets/img/"+PHOTOS[gi][0]+".jpg"; lbi.alt=PHOTOS[gi][1]; lb.classList.add("on"); }
+function close(){ lb.classList.remove("on") }
+$(".x",lb).addEventListener("click",close);
+$(".p",lb).addEventListener("click",function(e){e.stopPropagation();open(gi-1)});
+$(".n",lb).addEventListener("click",function(e){e.stopPropagation();open(gi+1)});
+lb.addEventListener("click",function(e){ if(e.target===lb) close() });
+document.addEventListener("keydown",function(e){
+  if(!lb.classList.contains("on")) return;
+  if(e.key==="Escape") close(); if(e.key==="ArrowLeft") open(gi-1); if(e.key==="ArrowRight") open(gi+1);
+});
+
+/* ---------- scroll reveal ---------- */
+var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }) },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+$$(".rv").forEach(function(e){ io.observe(e) });
+})();
+</script>
+</body>
+</html>
